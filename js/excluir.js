@@ -1,4 +1,3 @@
-// Página de exclusão: escolhe um filme, mostra os dados e apaga (DELETE) depois da confirmação
 import { listarFilmes, buscarFilmePorId, excluirFilme } from './api.js';
 import { lerIdDaUrl, mostrarMensagem, esconderMensagem, formatarNota } from './utilitarios.js';
 
