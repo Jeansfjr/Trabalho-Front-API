@@ -1,11 +1,7 @@
-// Cliente da API REST do Supabase (PostgREST) usando apenas fetch.
-// Não usa nenhuma biblioteca, nem o SDK do Supabase.
 import { SUPABASE_URL, SUPABASE_CHAVE, TABELA } from './config.js';
 
 const URL_TABELA = `${SUPABASE_URL}/rest/v1/${TABELA}`;
 
-// Cabeçalhos exigidos pela API. A chave JWT (antiga "anon") também vai em Authorization;
-// as chaves novas (sb_publishable_...) só precisam do cabeçalho apikey.
 function montarCabecalhos(extras = {}) {
   const cabecalhos = {
     apikey: SUPABASE_CHAVE,
@@ -18,7 +14,6 @@ function montarCabecalhos(extras = {}) {
   return cabecalhos;
 }
 
-// Faz a requisição e transforma erros HTTP em exceções com mensagem legível
 async function requisitar(url, opcoes = {}) {
   let resposta;
   try {
@@ -49,15 +44,6 @@ function validarId(id) {
   }
 }
 
-// ---------------------------------------------------------------------
-// COMANDOS DA API
-// ---------------------------------------------------------------------
-
-// 1) GET: lista os filmes, com filtros opcionais
-//    - busca: título contém o texto            (?titulo=ilike.*texto*)
-//    - genero: gênero igual                    (?genero=eq.Drama)
-//    - status: 'sim' (assistidos) ou 'nao'     (?assistido=eq.true)
-//    - ordem: coluna e direção                 (?order=nota.desc.nullslast)
 export async function listarFilmes({ busca = '', genero = '', status = '', ordem = 'titulo.asc' } = {}) {
   const parametros = new URLSearchParams();
   parametros.set('select', '*');
@@ -71,7 +57,6 @@ export async function listarFilmes({ busca = '', genero = '', status = '', ordem
   return resposta.json();
 }
 
-// 2) GET: busca um filme pelo id (?id=eq.5)
 export async function buscarFilmePorId(id) {
   validarId(id);
   const resposta = await requisitar(`${URL_TABELA}?select=*&id=eq.${id}`);
@@ -79,7 +64,6 @@ export async function buscarFilmePorId(id) {
   return lista[0] ?? null;
 }
 
-// 3) GET: conta quantos filmes existem (cabeçalho Prefer: count=exact)
 export async function contarFilmes() {
   const resposta = await requisitar(`${URL_TABELA}?select=id`, {
     headers: { Prefer: 'count=exact' }
@@ -91,7 +75,6 @@ export async function contarFilmes() {
   return (await resposta.json()).length;
 }
 
-// 4) GET: os N filmes com maior nota (?order=nota.desc&limit=5)
 export async function melhoresFilmes(quantidade = 5) {
   const parametros = new URLSearchParams({
     select: '*',
@@ -103,7 +86,6 @@ export async function melhoresFilmes(quantidade = 5) {
   return resposta.json();
 }
 
-// 5) POST: cria um filme novo
 export async function criarFilme(dados) {
   const resposta = await requisitar(URL_TABELA, {
     method: 'POST',
@@ -114,7 +96,6 @@ export async function criarFilme(dados) {
   return lista[0];
 }
 
-// 6) PATCH: altera os dados de um filme (?id=eq.5)
 export async function atualizarFilme(id, dados) {
   validarId(id);
   const resposta = await requisitar(`${URL_TABELA}?id=eq.${id}`, {
@@ -126,7 +107,6 @@ export async function atualizarFilme(id, dados) {
   return lista[0];
 }
 
-// 7) DELETE: apaga um filme (?id=eq.5)
 export async function excluirFilme(id) {
   validarId(id);
   await requisitar(`${URL_TABELA}?id=eq.${id}`, { method: 'DELETE' });
