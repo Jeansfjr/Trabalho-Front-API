@@ -1,4 +1,3 @@
-// Página inicial: lista, busca, filtra, ordena e conta os filmes
 import { listarFilmes, contarFilmes, melhoresFilmes } from './api.js';
 import { preencherGeneros, mostrarMensagem, esconderMensagem, formatarNota } from './utilitarios.js';
 
