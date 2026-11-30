@@ -28,15 +28,18 @@ async function requisitar(url, opcoes = {}) {
   }
 
   if (!resposta.ok) {
-    let detalhe = '';
-    try {
-      const corpo = await resposta.json();
-      detalhe = corpo.message || corpo.hint || '';
-    } catch (erro) {
-      // resposta sem corpo JSON: segue só com o código
-    }
-    throw new Error(`Erro ${resposta.status}${detalhe ? ': ' + detalhe : ''}`);
+  let detalhe = '';
+
+  try {
+    const corpo = await resposta.json();
+    detalhe = JSON.stringify(corpo);
+  } catch (erro) {
   }
+
+  console.error('Erro na API:', resposta.status, detalhe);
+
+  throw new Error(`Erro ${resposta.status}${detalhe ? ': ' + detalhe : ''}`);
+}
   return resposta;
 }
 
