@@ -1,6 +1,3 @@
-// Custom elements compartilhados por todas as páginas: <app-header>, <app-nav> e <app-footer>.
-// Eles não usam Shadow DOM, assim o CSS global (css/estilo.css) estiliza os três.
-
 const TITULO_SITE = 'Meus Filmes';
 const SUBTITULO_SITE = 'CRUD em JavaScript com a API REST do Supabase';
 const AUTOR = 'Jean Saraçol Feijó Junior';
@@ -32,7 +29,6 @@ class AppHeader extends HTMLElement {
 
 class AppNav extends HTMLElement {
   connectedCallback() {
-    // nome do arquivo da página atual (index.html quando a URL termina em "/")
     const paginaAtual = window.location.pathname.split('/').pop() || 'index.html';
 
     const itens = LINKS_MENU.map((link) => {
