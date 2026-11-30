@@ -1,4 +1,3 @@
-// Página de edição: escolhe um filme, carrega seus dados (GET) e salva as alterações (PATCH)
 import { listarFilmes, buscarFilmePorId, atualizarFilme } from './api.js';
 import {
   preencherGeneros, lerFormulario, preencherFormulario,
@@ -49,7 +48,6 @@ async function carregarFilme(id) {
 
 seletor.addEventListener('change', () => {
   const id = Number(seletor.value) || null;
-  // mantém o endereço da página coerente com o filme escolhido
   const novaUrl = id ? `${window.location.pathname}?id=${id}` : window.location.pathname;
   window.history.replaceState(null, '', novaUrl);
   carregarFilme(id);
