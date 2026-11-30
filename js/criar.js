@@ -1,4 +1,3 @@
-// Página de cadastro: envia um filme novo para a API (POST)
 import { criarFilme } from './api.js';
 import { preencherGeneros, lerFormulario, mostrarMensagem, esconderMensagem } from './utilitarios.js';
 
